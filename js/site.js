@@ -1,40 +1,96 @@
 const root = document.documentElement;
-const key = "adeseto-theme";
-const saved = localStorage.getItem(key);
+const themeKey = "adeseto-theme";
+const introKey = "adeseto-intro-seen";
+
+const saved = localStorage.getItem(themeKey);
 if (saved === "light" || saved === "paper" || saved === "dark") {
   root.dataset.theme = saved === "paper" ? "light" : saved;
 }
 
-const button = document.querySelector("[data-theme-toggle]");
-if (button) {
-  const sync = () => {
+const motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const themeButton = document.querySelector("[data-theme-toggle]");
+if (themeButton) {
+  const syncTheme = () => {
     const light = root.dataset.theme === "light";
-    button.setAttribute("aria-pressed", light ? "true" : "false");
-    button.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+    themeButton.setAttribute("aria-pressed", light ? "true" : "false");
+    themeButton.setAttribute(
+      "aria-label",
+      light ? "Switch to dark theme" : "Switch to light theme"
+    );
   };
-  sync();
-  button.addEventListener("click", () => {
+  syncTheme();
+  themeButton.addEventListener("click", () => {
     const next = root.dataset.theme === "light" ? "dark" : "light";
     root.dataset.theme = next;
-    localStorage.setItem(key, next);
-    sync();
+    localStorage.setItem(themeKey, next);
+    syncTheme();
   });
 }
 
-const motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const navToggle = document.querySelector("[data-nav-toggle]");
+const siteNav = document.querySelector("[data-site-nav]");
+if (navToggle && siteNav) {
+  const closeNav = () => {
+    navToggle.setAttribute("aria-expanded", "false");
+    siteNav.classList.remove("open");
+    root.classList.remove("nav-open");
+  };
+  navToggle.addEventListener("click", () => {
+    const open = navToggle.getAttribute("aria-expanded") === "true";
+    navToggle.setAttribute("aria-expanded", open ? "false" : "true");
+    siteNav.classList.toggle("open", !open);
+    root.classList.toggle("nav-open", !open);
+  });
+  siteNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeNav);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeNav();
+  });
+}
+
+const header = document.querySelector("[data-header]");
+if (header) {
+  const onScroll = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 24);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+}
+
+const backTop = document.querySelector("[data-back-top]");
+if (backTop) {
+  const toggleTop = () => {
+    backTop.hidden = window.scrollY < 480;
+  };
+  toggleTop();
+  window.addEventListener("scroll", toggleTop, { passive: true });
+  backTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: motion ? "auto" : "smooth" });
+  });
+}
+
 if (!motion && "IntersectionObserver" in window) {
   const nodes = document.querySelectorAll(".reveal");
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("in");
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.16 });
-
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in");
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.14 }
+  );
   nodes.forEach((node) => {
     node.classList.add("wait");
     observer.observe(node);
+  });
+} else {
+  document.querySelectorAll(".reveal.wait, .reveal").forEach((node) => {
+    node.classList.remove("wait");
+    node.classList.add("in");
   });
 }
 
@@ -51,7 +107,7 @@ if (progress) {
 }
 
 document.addEventListener("pointermove", (event) => {
-  const surface = event.target.closest(".card, .paths a, .page");
+  const surface = event.target.closest(".card, .lane, .work, .capability");
   if (!surface) return;
   const box = surface.getBoundingClientRect();
   surface.style.setProperty("--mx", `${event.clientX - box.left}px`);
@@ -62,7 +118,9 @@ const counters = document.querySelectorAll("[data-count]");
 if (counters.length && "IntersectionObserver" in window) {
   const format = (el, value) => {
     const decimals = Number(el.dataset.decimals || 0);
-    const number = decimals ? value.toFixed(decimals) : Math.round(value).toLocaleString("en-US");
+    const number = decimals
+      ? value.toFixed(decimals)
+      : Math.round(value).toLocaleString("en-US");
     return `${el.dataset.prefix || ""}${number}${el.dataset.suffix || ""}`;
   };
   const run = (el) => {
@@ -80,12 +138,152 @@ if (counters.length && "IntersectionObserver" in window) {
     };
     requestAnimationFrame(tick);
   };
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      run(entry.target);
-      counterObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0.6 });
+  const counterObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        run(entry.target);
+        counterObserver.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.6 }
+  );
   counters.forEach((el) => counterObserver.observe(el));
 }
+
+const ANAGRAM_WORDS = [
+  { word: "CREATIVITY", hint: "What portfolios negotiate with." },
+  { word: "STRATEGY", hint: "Plans that survive contact with reality." },
+  { word: "INSIGHT", hint: "What turns data into a decision." },
+  { word: "DESIGN", hint: "Intent made visible." },
+  { word: "CURIOUS", hint: "A durable professional defect." },
+  { word: "IMPACT", hint: "The part that must be measurable—or honest." },
+  { word: "IDEAS", hint: "Messy until someone edits them." },
+];
+
+const INTRO_LINES = [
+  "Calibrating creativity. Negotiating with pixels. Almost there.",
+  "Preparing an unreasonable amount of attention to detail…",
+  "Good things take time. Great portfolios take questionable amounts of coffee.",
+];
+
+const WIN_LINES = [
+  "Excellent. Your neurons are officially employed.",
+  "Correct. You may proceed with unreasonable confidence.",
+  "Yes. The letters have surrendered.",
+];
+
+const shuffleLetters = (word) => {
+  const chars = word.split("");
+  for (let i = chars.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [chars[i], chars[j]] = [chars[j], chars[i]];
+  }
+  const scrambled = chars.join("");
+  return scrambled === word ? shuffleLetters(word) : scrambled;
+};
+
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+const initIntro = () => {
+  const shell = document.querySelector("[data-intro]");
+  if (!shell || document.body.dataset.page !== "home") return;
+
+  const seen = sessionStorage.getItem(introKey);
+  const finish = () => {
+    sessionStorage.setItem(introKey, "1");
+    shell.classList.add("out");
+    document.body.classList.remove("intro-active");
+    window.setTimeout(() => shell.remove(), motion ? 0 : 520);
+  };
+
+  if (seen) {
+    shell.remove();
+    return;
+  }
+
+  document.body.classList.add("intro-active");
+
+  const lineEl = shell.querySelector("[data-intro-line]");
+  const timerEl = shell.querySelector("[data-intro-timer]");
+  const barEl = shell.querySelector("[data-intro-bar]");
+  const scrambleEl = shell.querySelector("[data-intro-scramble]");
+  const inputEl = shell.querySelector("[data-intro-input]");
+  const feedbackEl = shell.querySelector("[data-intro-feedback]");
+  const hintEl = shell.querySelector("[data-intro-hint]");
+  const skipBtn = shell.querySelector("[data-intro-skip]");
+  const submitBtn = shell.querySelector("[data-intro-submit]");
+  const hintBtn = shell.querySelector("[data-intro-hint-btn]");
+
+  const puzzle = pick(ANAGRAM_WORDS);
+  const scrambled = shuffleLetters(puzzle.word);
+  if (lineEl) lineEl.textContent = pick(INTRO_LINES);
+  if (scrambleEl) scrambleEl.textContent = scrambled;
+
+  const duration = motion ? 1200 : 5000;
+  const start = performance.now();
+  let raf = 0;
+
+  const tick = (now) => {
+    const elapsed = now - start;
+    const remaining = Math.max(0, duration - elapsed);
+    const pct = Math.min(100, (elapsed / duration) * 100);
+    const seconds = Math.ceil(remaining / 1000);
+    if (timerEl) timerEl.textContent = String(seconds).padStart(2, "0");
+    if (barEl) barEl.style.width = `${pct}%`;
+    if (remaining <= 0) {
+      finish();
+      return;
+    }
+    raf = requestAnimationFrame(tick);
+  };
+
+  if (motion) {
+    if (timerEl) timerEl.textContent = "00";
+    if (barEl) barEl.style.width = "100%";
+    window.setTimeout(finish, 400);
+  } else {
+    raf = requestAnimationFrame(tick);
+  }
+
+  const checkAnswer = () => {
+    if (!inputEl || !feedbackEl) return;
+    const value = inputEl.value.trim().toUpperCase();
+    if (!value) return;
+    if (value === puzzle.word) {
+      feedbackEl.textContent = pick(WIN_LINES);
+      feedbackEl.dataset.state = "ok";
+      cancelAnimationFrame(raf);
+      window.setTimeout(finish, motion ? 0 : 700);
+    } else {
+      feedbackEl.textContent = "Not quite. The letters are judging you gently.";
+      feedbackEl.dataset.state = "no";
+    }
+  };
+
+  skipBtn?.addEventListener("click", () => {
+    cancelAnimationFrame(raf);
+    finish();
+  });
+
+  submitBtn?.addEventListener("click", checkAnswer);
+  inputEl?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") checkAnswer();
+  });
+
+  hintBtn?.addEventListener("click", () => {
+    if (hintEl) {
+      hintEl.hidden = false;
+      hintEl.textContent = puzzle.hint;
+    }
+  });
+
+  shell.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      cancelAnimationFrame(raf);
+      finish();
+    }
+  });
+};
+
+initIntro();
