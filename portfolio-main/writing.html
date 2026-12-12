@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Writing — Adeseto Agbede</title>
+  <title>Writing | Adeseto Agbede</title>
   <meta name="description" content="Essays, newsletters, and editorial work by Adeseto Agbede.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090807'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='%23e39456' font-family='sans-serif'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,680;1,9..144,560&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20">
+  <meta name="theme-color" content="#0b0d12">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=24">
 </head>
 <body data-page="writing">
   <a class="skip" href="#content">Skip to content</a>
@@ -17,37 +18,42 @@
 
   <header class="site-bar" data-header>
     <div class="site-bar-inner wrap">
-      <a class="site-mark" href="index.html">Adeseto <em>Agbede</em></a>
-      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span></span><span></span>
+      <button type="button" class="menu-drawer-btn" data-nav-toggle aria-expanded="false" aria-controls="site-drawer" aria-label="Open menu">
+        <span class="menu-drawer-icon" aria-hidden="true"></span>
+        Menu
       </button>
-      <nav id="site-nav" class="site-nav" data-site-nav aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="analysis.html">Work</a>
-        <a href="writing.html" aria-current="page">Writing</a>
-        <a href="creative.html">Creative</a>
-        <a href="about.html#hello">Contact</a>
-      </nav>
       <div class="site-bar-actions">
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"></button>
         <a class="btn btn-small" href="about.html#hello"><span>Say hello</span></a>
       </div>
     </div>
   </header>
+  <div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
+  <nav id="site-drawer" class="site-drawer" data-site-nav aria-label="Main">
+    <div class="site-drawer-head">
+      <p class="drawer-label">Navigate</p>
+      <button type="button" class="drawer-close" data-nav-close aria-label="Close menu">Close</button>
+    </div>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="analysis.html">Work</a>
+    <a href="writing.html" aria-current="page">Writing</a>
+    <a href="creative.html">Creative</a>
+    <a href="about.html#hello">Contact</a>
+  </nav>
 
   <main id="content" class="wrap">
     <a class="back" href="index.html">← Home</a>
     <section class="page-hero rise">
-      <p class="kicker">Essays, editing, the long way around</p>
-      <h1>Writing. <span class="accent-line">The part I won’t give up.</span></h1>
+      <h1>Writing, <span class="ink">the part I won’t give up.</span></h1>
+      <p class="lede">Essays, editing, newsletters, and the long way around when an idea needs room.</p>
       <p class="quote">I am sovereign of speech; the English tongue is the instrument in my grasp.</p>
       <p class="lede">Newsletters, technical articles, academic work, long essays. I also edit other people’s drafts: the argument, the structure, the sentence that was almost doing its job. If it can be clearer, it isn’t finished.</p>
     </section>
 
     <section class="entries" aria-label="Selected writing">
       <article class="entry reveal">
-        <p class="kicker">01 · Newsletter</p>
+        <p class="entry-meta">Newsletter</p>
         <div>
           <h3><a href="https://docs.google.com/document/d/1UX1RArZQQEHqBLyilioLAt_l3b_HN2V3/edit?usp=drivesdk&amp;ouid=118084855589436851521&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">The Agent Ledger</a></h3>
           <p>A mock edition of a newsletter on AI agent testing and benchmarks.</p>
@@ -55,7 +61,7 @@
         <a class="read" href="https://docs.google.com/document/d/1UX1RArZQQEHqBLyilioLAt_l3b_HN2V3/edit?usp=drivesdk&amp;ouid=118084855589436851521&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">Read ↗</a>
       </article>
       <article class="entry reveal">
-        <p class="kicker">02 · Technical · ~12 min</p>
+        <p class="entry-meta">Technical, ~12 min read</p>
         <div>
           <h3><a href="https://docs.google.com/document/d/14S8a_vTrcRECIrfy5TxR26_waAoD2S4d7WqC1ToW0lY/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">The ATOM Framework: Building an AI Model Router</a></h3>
           <p>A technical article you can follow without a decoder ring.</p>
@@ -63,7 +69,7 @@
         <a class="read" href="https://docs.google.com/document/d/14S8a_vTrcRECIrfy5TxR26_waAoD2S4d7WqC1ToW0lY/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">Read ↗</a>
       </article>
       <article class="entry reveal">
-        <p class="kicker">03 · Product</p>
+        <p class="entry-meta">Product</p>
         <div>
           <h3><a href="https://docs.google.com/document/d/1QztdhVVW2097wnR4pzfAvL3eF7x1MiiJ/edit?usp=drivesdk&amp;ouid=118084855589436851521&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">“Your Users Don’t Love You”</a></h3>
           <p>An article for Intasect Studios.</p>
@@ -71,7 +77,7 @@
         <a class="read" href="https://docs.google.com/document/d/1QztdhVVW2097wnR4pzfAvL3eF7x1MiiJ/edit?usp=drivesdk&amp;ouid=118084855589436851521&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">Read ↗</a>
       </article>
       <article class="entry reveal">
-        <p class="kicker">04 · Strategy</p>
+        <p class="entry-meta">Strategy</p>
         <div>
           <h3><a href="https://docs.google.com/document/d/1cNPXWRAa6C5CN4PYZK9D4r0S3EgaF6PqQdv--vV7U3E/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">Strategic Crisis Communications and Governance Recovery</a></h3>
           <p>A report for the OpenAI Board on the November 2023 transition: the workforce, the investors, the public story, and the brand.</p>
@@ -79,7 +85,7 @@
         <a class="read" href="https://docs.google.com/document/d/1cNPXWRAa6C5CN4PYZK9D4r0S3EgaF6PqQdv--vV7U3E/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">Read ↗</a>
       </article>
       <article class="entry reveal">
-        <p class="kicker">05 · Linguistics</p>
+        <p class="entry-meta">Linguistics</p>
         <div>
           <h3><a href="https://docs.google.com/document/d/1YQfL-BVXtjRcEF2KFn3aEdZuUySNRji_1viCMPiWx-M/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">A Forensic Linguistic Analysis of a Suspicious Essay</a></h3>
           <p>What a student essay looked like after Turnitin, read the way a linguist reads.</p>
@@ -87,7 +93,7 @@
         <a class="read" href="https://docs.google.com/document/d/1YQfL-BVXtjRcEF2KFn3aEdZuUySNRji_1viCMPiWx-M/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">Read ↗</a>
       </article>
       <article class="entry reveal">
-        <p class="kicker">06 · Long essay · ~18 min</p>
+        <p class="entry-meta">Long essay, ~18 min read</p>
         <div>
           <h3><a href="https://adeseto.substack.com/p/nigerias-fake-anti-intellectual-crisis" target="_blank" rel="noopener noreferrer">Nigeria’s Fake Anti-Intellectual Crisis</a></h3>
           <p>How “anti-intellectualism” gets misused, and why institutional failure, not ignorance, is doing the real work.</p>
@@ -95,7 +101,7 @@
         <a class="read" href="https://adeseto.substack.com/p/nigerias-fake-anti-intellectual-crisis" target="_blank" rel="noopener noreferrer">Read ↗</a>
       </article>
       <article class="entry reveal">
-        <p class="kicker">07 · Essay</p>
+        <p class="entry-meta">Essay</p>
         <div>
           <h3><a href="https://adeseto.substack.com/p/a-november-reckoning" target="_blank" rel="noopener noreferrer">A November Reckoning</a></h3>
           <p>Longing, weather, and the ordinary human hope that someone will stay.</p>
@@ -103,7 +109,7 @@
         <a class="read" href="https://adeseto.substack.com/p/a-november-reckoning" target="_blank" rel="noopener noreferrer">Read ↗</a>
       </article>
       <article class="entry reveal">
-        <p class="kicker">08 · Media</p>
+        <p class="entry-meta">Media</p>
         <div>
           <h3><a href="https://docs.google.com/document/d/1KiwOSARM2KNZhECcFBrmZiJMjPlMvxnWVP4GeNlMQTg/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">Sydney Sweeney’s American Eagle Advertisement</a></h3>
           <p>How the coverage told the story: the ad, the voter registration, Trump’s comments, and the assumptions underneath.</p>
@@ -111,7 +117,7 @@
         <a class="read" href="https://docs.google.com/document/d/1KiwOSARM2KNZhECcFBrmZiJMjPlMvxnWVP4GeNlMQTg/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">Read ↗</a>
       </article>
       <article class="entry reveal">
-        <p class="kicker">09 · Explainer</p>
+        <p class="entry-meta">Explainer</p>
         <div>
           <h3><a href="https://docs.google.com/document/d/1VNJyGkI9TUBQOELG2AxZ7EVI5OjzgYVZ/edit?usp=drivesdk&amp;ouid=118084855589436851521&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">Vardy v Rooney</a></h3>
           <p>A public defamation fight, social media, and the strange ways a courtroom collects evidence now.</p>
@@ -125,7 +131,6 @@
 
   <footer class="site-close unified">
     <div class="wrap close-inner">
-      <p class="kicker close-kicker">One last thing</p>
       <h2>Bring a sentence, a spreadsheet, or both.</h2>
       <p>I read them the same way. Slowly, then I write back.</p>
     </div>
@@ -141,6 +146,6 @@
     </div>
   </footer>
   <button type="button" class="back-top" data-back-top hidden>Back to top</button>
-  <script src="js/site.js?v=20"></script>
+  <script src="js/site.js?v=24"></script>
 </body>
 </html>

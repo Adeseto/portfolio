@@ -3,28 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Adeseto Agbede — Ideas, analysis &amp; creative work</title>
-  <meta name="description" content="Adeseto Agbede thinks, writes, and builds at the intersection of ideas and impact — business intelligence, essays, and creative expression.">
-  <meta property="og:title" content="Adeseto Agbede — Ideas, analysis &amp; creative work">
+  <title>Adeseto Agbede | Ideas, analysis &amp; creative work</title>
+  <meta name="description" content="Adeseto Agbede thinks, writes, and builds at the intersection of ideas and impact: business intelligence, essays, and creative expression.">
+  <meta property="og:title" content="Adeseto Agbede | Ideas, analysis &amp; creative work">
   <meta property="og:description" content="Writing, business intelligence, and creative work with editorial care and strategic clarity.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090807'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='%23e39456' font-family='sans-serif'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,680;1,9..144,560&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20">
+  <meta name="theme-color" content="#fffcf8">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=24">
 </head>
 <body data-page="home">
   <a class="skip" href="#content">Skip to content</a>
 
   <div class="intro" data-intro role="dialog" aria-modal="true" aria-labelledby="intro-title">
     <div class="intro-panel">
-      <p class="kicker" id="intro-title">Arriving</p>
-      <p class="intro-timer" data-intro-timer aria-live="polite">05</p>
+      <h2 class="intro-heading" id="intro-title">While the site loads</h2>
+      <p class="intro-timer" data-intro-timer aria-live="polite">03:00</p>
       <p class="intro-line" data-intro-line></p>
       <div class="intro-track" aria-hidden="true"><span data-intro-bar></span></div>
       <div class="intro-game">
-        <p>Unscramble while you wait</p>
+        <p>Unscramble while you wait (about three minutes, or skip anytime)</p>
         <span class="intro-scramble" data-intro-scramble></span>
         <div class="intro-row">
           <input type="text" data-intro-input autocomplete="off" spellcheck="false" aria-label="Anagram answer" placeholder="Your answer">
@@ -35,7 +36,7 @@
         <p class="intro-hint" data-intro-hint hidden></p>
       </div>
       <div class="intro-actions">
-        <button type="button" class="intro-skip" data-intro-skip>Skip — I’m impatient</button>
+        <button type="button" class="intro-skip" data-intro-skip>Skip to site</button>
       </div>
     </div>
   </div>
@@ -44,31 +45,39 @@
 
   <header class="site-bar" data-header>
     <div class="site-bar-inner wrap">
-      <a class="site-mark" href="index.html" aria-current="page">Adeseto <em>Agbede</em></a>
-      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span></span><span></span>
+      <button type="button" class="menu-drawer-btn" data-nav-toggle aria-expanded="false" aria-controls="site-drawer" aria-label="Open menu">
+        <span class="menu-drawer-icon" aria-hidden="true"></span>
+        Menu
       </button>
-      <nav id="site-nav" class="site-nav" data-site-nav aria-label="Main">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="about.html">About</a>
-        <a href="analysis.html">Work</a>
-        <a href="writing.html">Writing</a>
-        <a href="creative.html">Creative</a>
-        <a href="about.html#hello">Contact</a>
-      </nav>
       <div class="site-bar-actions">
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"></button>
         <a class="btn btn-small" href="about.html#hello"><span>Say hello</span></a>
       </div>
     </div>
   </header>
+  <div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
+  <nav id="site-drawer" class="site-drawer" data-site-nav aria-label="Main">
+    <div class="site-drawer-head">
+      <p class="drawer-label">Navigate</p>
+      <button type="button" class="drawer-close" data-nav-close aria-label="Close menu">Close</button>
+    </div>
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="about.html">About</a>
+    <a href="analysis.html">Work</a>
+    <a href="writing.html">Writing</a>
+    <a href="creative.html">Creative</a>
+    <a href="about.html#hello">Contact</a>
+  </nav>
 
   <main id="content">
     <section class="editorial-hero wrap">
       <div class="reveal">
-        <p class="kicker">Writer · Analyst · Thinker</p>
-        <h1>I think, build, write, and create at the intersection of ideas and impact.</h1>
-        <p class="lede">I turn tangled questions into clear language and usable decisions — essays and newsletters on one side, business intelligence and impact analysis on the other. Same habit throughout: stay curious, respect the evidence, and stop when something is actually actionable.</p>
+        <h1 class="nameplate">
+          <span class="name-line name-syne">Adeseto</span>
+          <span class="name-line name-serif">Agbede</span>
+        </h1>
+        <p class="hero-tagline">I think, build, write, and create at the intersection of ideas and impact.</p>
+        <p class="lede">I turn tangled questions into clear language and usable decisions: essays and newsletters on one side, business intelligence and impact analysis on the other. Same habit throughout: stay curious, respect the evidence, and stop when something is actually actionable.</p>
         <div class="hero-meta">
           <a class="btn" href="analysis.html">View selected work</a>
           <a class="btn btn-ghost" href="writing.html">Read the writing</a>
@@ -77,31 +86,55 @@
       </div>
       <figure class="hero-portrait reveal">
         <img src="images/adeseto-web.jpg" alt="Adeseto Agbede, in a dark suit, adjusting his tie." width="1024" height="931" loading="eager">
-        <figcaption>Lagos · Strategy, syntax, and the occasional séance with spreadsheets</figcaption>
+        <figcaption>Writer and Business Intelligence Analyst</figcaption>
       </figure>
     </section>
 
-    <section class="manifesto wrap" id="philosophy">
-      <h2>Clarity is a craft. So is knowing when to stop polishing and ship the recommendation.</h2>
-      <p>Whether it’s a long essay on Quill and Quandary or a Monday pack for a sales team, I care about the same things: structure you can follow, numbers you can defend, and prose that treats the reader like an intelligent human being.</p>
+    <section class="manifesto-bridge" id="philosophy" aria-labelledby="philosophy-title">
+      <div class="wrap manifesto-panel reveal">
+        <p class="manifesto-eyebrow">Philosophy</p>
+        <h2 class="section-title" id="philosophy-title">Clarity is a craft. So is knowing when to stop polishing and ship the recommendation.</h2>
+        <p class="manifesto-body">Whether it’s a long essay on Quill and Quandary or a Monday pack for a sales team, I care about the same things: structure you can follow, numbers you can defend, and prose that treats the reader like an intelligent human being.</p>
+      </div>
     </section>
 
-    <section class="wrap capabilities" aria-label="Where to start">
-      <article class="capability reveal">
-        <h3>Work</h3>
-        <p>Case studies in segmentation, quota, pipeline, and channel mix — models and narratives built for decisions, not decoration.</p>
-        <a class="cap-link" href="analysis.html">View analysis →</a>
-      </article>
-      <article class="capability reveal">
-        <h3>Writing</h3>
-        <p>Nine public pieces: newsletters, technical frameworks, strategy reports, and essays that argue rather than perform.</p>
-        <a class="cap-link" href="writing.html">Open the shelf →</a>
-      </article>
-      <article class="capability reveal">
-        <h3>Creative</h3>
-        <p>Music, hosting, and the occasional illusion of order — a different register from the analyst brain, same attention to detail.</p>
-        <a class="cap-link" href="creative.html">See creative →</a>
-      </article>
+    <section class="slide-section wrap" aria-label="Where to start">
+      <div class="slide-head reveal">
+        <h2 class="section-title">Start here</h2>
+        <p class="slide-hint">Swipe or use arrows</p>
+      </div>
+      <div class="slide-rail-wrap">
+        <div class="slide-rail" data-slide-rail tabindex="0">
+          <a class="slide-card reveal" href="analysis.html">
+            <img class="slide-photo" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Analytics dashboard on a screen." width="800" height="188" loading="lazy">
+            <div class="slide-body">
+              <h3>Work</h3>
+              <p>Case studies in segmentation, quota, pipeline, and channel mix built for decisions.</p>
+              <span class="cap-link">View analysis</span>
+            </div>
+          </a>
+          <a class="slide-card reveal" href="writing.html">
+            <img class="slide-photo" src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Open books on a wooden table." width="800" height="188" loading="lazy">
+            <div class="slide-body">
+              <h3>Writing</h3>
+              <p>Nine public pieces: newsletters, frameworks, strategy reports, and essays with argument.</p>
+              <span class="cap-link">Open the shelf</span>
+            </div>
+          </a>
+          <a class="slide-card reveal" href="creative.html">
+            <img class="slide-photo" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Crowd at a live music performance under stage lights." width="800" height="188" loading="lazy">
+            <div class="slide-body">
+              <h3>Creative</h3>
+              <p>MEEZA, Pàdéyá, The 21st VIBE, Cruisetopia, and brand work with loud attention to detail.</p>
+              <span class="cap-link">See creative</span>
+            </div>
+          </a>
+        </div>
+        <div class="slide-controls">
+          <button type="button" class="slide-btn" data-slide-prev>Prev</button>
+          <button type="button" class="slide-btn" data-slide-next>Next</button>
+        </div>
+      </div>
     </section>
 
     <section class="selection wrap" aria-labelledby="work-heading">
@@ -109,15 +142,15 @@
       <div class="work-grid">
         <a class="work work-wide reveal" href="https://your-own-masterpiece.lovable.app/#featured-project" target="_blank" rel="noopener noreferrer">
           <img src="images/page-airline.jpg" alt="Passenger hyperpersonalization case study preview." loading="lazy">
-          <span class="work-meta"><strong>Passenger hyperpersonalization</strong><small>Airline · 1,000+ passengers · 82% accuracy</small></span>
+          <span class="work-meta"><strong>Passenger hyperpersonalization</strong><small>Airline, 1,000+ passengers, 82% accuracy</small></span>
         </a>
         <a class="work reveal" href="https://adeseto.substack.com/p/nigerias-fake-anti-intellectual-crisis" target="_blank" rel="noopener noreferrer">
           <img src="images/page-nigeria.jpg" alt="Nigeria’s Fake Anti-Intellectual Crisis essay preview." loading="lazy">
-          <span class="work-meta"><strong>Nigeria’s fake anti-intellectual crisis</strong><small>Long essay · Quill and Quandary</small></span>
+          <span class="work-meta"><strong>Nigeria’s fake anti-intellectual crisis</strong><small>Long essay, Quill and Quandary</small></span>
         </a>
         <a class="work reveal" href="https://your-own-masterpiece.lovable.app/#case-studies" target="_blank" rel="noopener noreferrer">
           <img src="images/page-sales.jpg" alt="Sales force performance case study preview." loading="lazy">
-          <span class="work-meta"><strong>Sales force performance</strong><small>20 reps · $36.7M · 75% of target</small></span>
+          <span class="work-meta"><strong>Sales force performance</strong><small>20 reps, $36.7M TPV, 75% of target</small></span>
         </a>
       </div>
       <a class="shelf" href="writing.html">More on the shelf <span>Technical pieces, a crisis report, explainers, and the rest of the writing archive.</span></a>
@@ -126,10 +159,9 @@
     <section class="wrap section" aria-labelledby="services-heading">
       <div class="section-head reveal">
         <div>
-          <p class="kicker">What I bring</p>
-          <h2 id="services-heading">Problems I help solve</h2>
+          <h2 id="services-heading" class="section-title">Problems I help solve</h2>
         </div>
-        <p>Not an agency menu — a short list of ways I actually contribute, drawn from the work already on this site.</p>
+        <p>Not an agency menu: a short list of ways I actually contribute, drawn from the work already on this site.</p>
       </div>
       <div class="stack">
         <article class="reveal">
@@ -170,8 +202,7 @@
     <section class="writing-preview wrap" aria-labelledby="writing-teaser">
       <div class="section-head reveal">
         <div>
-          <p class="kicker">From the publication</p>
-          <h2 id="writing-teaser">Recent writing</h2>
+          <h2 id="writing-teaser" class="section-title">Recent writing</h2>
         </div>
         <p><a href="writing.html">Full index →</a></p>
       </div>
@@ -203,7 +234,6 @@
 
   <footer class="site-close unified">
     <div class="wrap close-inner">
-      <p class="kicker close-kicker">End of page</p>
       <h2>You’ve reached the end. Your curiosity, however, is encouraged to continue.</h2>
       <p>Interesting conversations, ambitious ideas, and good collaborations are always welcome.</p>
       <a class="btn" href="about.html#hello">Start a conversation</a>
@@ -235,6 +265,6 @@
   </footer>
 
   <button type="button" class="back-top" data-back-top hidden>Back to top</button>
-  <script src="js/site.js?v=20"></script>
+  <script src="js/site.js?v=24"></script>
 </body>
 </html>
